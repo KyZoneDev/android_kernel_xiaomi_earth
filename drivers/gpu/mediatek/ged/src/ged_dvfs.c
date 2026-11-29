@@ -918,8 +918,8 @@ GED_ERROR ged_dvfs_um_commit(unsigned long gpu_tar_freq, bool bFallback)
 }
 
 #ifdef GED_ENABLE_FB_DVFS
-#define DEFAULT_DVFS_MARGIN 100 /* 10% margin */
-#define FIXED_FPS_MARGIN 3 /* Fixed FPS margin: 3fps */
+#define DEFAULT_DVFS_MARGIN 180 /* 18% margin for smoother gaming frametimes */
+#define FIXED_FPS_MARGIN 5 /* Fixed FPS margin: 5fps */
 
 int gx_fb_dvfs_margin = DEFAULT_DVFS_MARGIN;/* 10-bias */
 
@@ -959,7 +959,7 @@ static int dvfs_margin_low_bound = 1; /* 1% headroom */
 
 module_param(gx_fb_dvfs_margin, int, 0644);
 #define GED_DVFS_BUSY_CYCLE_MONITORING_WINDOW_NUM 4
-#define GED_FB_DVFS_FERQ_DROP_RATIO_LIMIT 70
+#define GED_FB_DVFS_FERQ_DROP_RATIO_LIMIT 85
 static int is_fb_dvfs_triggered;
 static int is_fallback_mode_triggered;
 

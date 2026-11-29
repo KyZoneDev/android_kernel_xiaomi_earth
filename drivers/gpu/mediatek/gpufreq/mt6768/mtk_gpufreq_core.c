@@ -2897,6 +2897,7 @@ static void __mt_gpufreq_init_others(void)
 #endif /* ifdef MT_GPUFREQ_STATIC_PWR_READY2USE */
 
 #if IS_ENABLED(CONFIG_MTK_BATTERY_PERCENTAGE_POWER_THROTTLING)
+#ifdef MT_GPUFREQ_LOW_BATT_VOLT_PROTECT
 	g_low_batt_limited_idx_lvl_0 = g_segment_max_opp_idx;
 	for (i = g_segment_max_opp_idx; i <= g_segment_min_opp_idx; i++) {
 		if (g_opp_table[i].gpufreq_khz <= MT_GPUFREQ_LOW_BATT_VOLT_LIMIT_FREQ) {
@@ -2905,7 +2906,9 @@ static void __mt_gpufreq_init_others(void)
 		}
 	}
 	register_low_battery_notify(&mt_gpufreq_low_batt_callback, LOW_BATTERY_PRIO_GPU);
+#endif
 
+#ifdef MT_GPUFREQ_BATT_PERCENT_PROTECT
 	g_batt_percent_limited_idx_lvl_0 = g_segment_max_opp_idx;
 	g_batt_percent_limited_idx_lvl_1 = g_segment_max_opp_idx;
 	for (i = g_segment_max_opp_idx; i <= g_segment_min_opp_idx; i++) {
@@ -2915,7 +2918,9 @@ static void __mt_gpufreq_init_others(void)
 		}
 	}
 	register_battery_percent_notify(&mt_gpufreq_batt_percent_callback, BATTERY_PERCENT_PRIO_GPU);
+#endif
 
+#ifdef MT_GPUFREQ_BATT_OC_PROTECT
 	g_batt_oc_limited_idx_lvl_0 = g_segment_max_opp_idx;
 	for (i = g_segment_max_opp_idx; i <= g_segment_min_opp_idx; i++) {
 		if (g_opp_table[i].gpufreq_khz <= MT_GPUFREQ_BATT_OC_LIMIT_FREQ) {
@@ -2924,6 +2929,7 @@ static void __mt_gpufreq_init_others(void)
 		}
 	}
 	register_battery_oc_notify(&mt_gpufreq_batt_oc_callback, BATTERY_OC_PRIO_GPU);
+#endif
 #endif /* CONFIG_MTK_BATTERY_PERCENTAGE_POWER_THROTTLING */
 
 	for (i = 0; i < NUMBER_OF_LIMITED_IDX; i++)

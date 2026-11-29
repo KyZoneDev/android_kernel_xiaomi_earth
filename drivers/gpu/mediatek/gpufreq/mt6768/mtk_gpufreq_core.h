@@ -160,8 +160,8 @@
  **************************************************/
 #define MT_GPUFREQ_STATIC_PWR_READY2USE
 #define MT_GPUFREQ_LOW_BATT_VOLT_PROTECT
-#define MT_GPUFREQ_BATT_PERCENT_PROTECT /* todo: disable it */
-#define MT_GPUFREQ_BATT_OC_PROTECT
+/* #define MT_GPUFREQ_BATT_PERCENT_PROTECT */ /* disabled to prevent gaming frame drops */
+/* #define MT_GPUFREQ_BATT_OC_PROTECT */ /* disabled to prevent 485MHz transient current cap */
 #define MT_GPUFREQ_DYNAMIC_POWER_TABLE_UPDATE
 
 /**************************************************
