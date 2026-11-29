@@ -2276,7 +2276,7 @@ static void eem_init_det(struct eem_det *det, struct eem_devinfo *devinfo)
 			det->SPEC       = devinfo->GPU_LO_SPEC;
 
 			det->VMAX		= VMAX_VAL_GL;
-			det->max_freq_khz = 850000;
+			det->max_freq_khz = 1250000;
 			det->loo_role = LOW_BANK;
 		} else {
 #endif
@@ -2290,7 +2290,7 @@ static void eem_init_det(struct eem_det *det, struct eem_devinfo *devinfo)
 			det->SPEC       = devinfo->GPU_SPEC;
 
 			det->VMAX		= VMAX_VAL_GPU;
-			det->max_freq_khz = 850000;
+			det->max_freq_khz = 1250000;
 #if ENABLE_LOO_G
 			det->loo_role = NO_LOO_BANK;
 		}

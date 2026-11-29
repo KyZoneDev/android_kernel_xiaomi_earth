@@ -17,14 +17,14 @@
 /**************************************************
  * MT6768/MT6767 : GPU DVFS OPP table Setting
  **************************************************/
-#define SEG_GPU_DVFS_FREQ0			(1000000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ1			(975000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ2			(950000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ3			(925000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ4			(900000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ5			(875000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ6			(850000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ7			(823000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ0			(1250000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ1			(1185000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ2			(1120000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ3			(1060000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ4			(1000000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ5			(950000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ6			(900000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ7			(850000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ8			(796000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ9			(769000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ10			(743000)	/* KHz */
@@ -50,14 +50,14 @@
 #define SEG_GPU_DVFS_FREQ30			(315000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ31			(299000)	/* KHz */
 
-#define SEG_GPU_DVFS_VOLT0		(95000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT1		(92500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT2		(90000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT3		(87500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT4		(85000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT5		(82500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT6		(80000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT7		(79375)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT0		(100000)	/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT1		(97500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT2		(95000)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT3		(92500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT4		(90000)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT5		(86250)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT6		(82500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT7		(80000)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT8		(78125)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT9		(76875)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT10		(75625)		/* mV x 100 */
@@ -83,14 +83,14 @@
 #define SEG_GPU_DVFS_VOLT30		(61875)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT31		(61250)		/* mV x 100 */
 
-#define SEG_GPU_DVFS_VSRAM0		(105000)	/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM1		(102500)	/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM2		(100000)	/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM3		(97500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM4		(95000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM5		(92500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM6		(90000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM7		(89375)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM0		(110000)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM1		(107500)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM2		(105000)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM3		(102500)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM4		(100000)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM5		(96250)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM6		(92500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM7		(90000)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM8		(88125)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM9		(86875)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM10	(85625)		/* mV x 100 */
@@ -102,7 +102,11 @@
 /**************************************************
  * PMIC Setting
  **************************************************/
-#define VGPU_MAX_VOLT		(SEG_GPU_DVFS_VOLT0)
+/* hard VGPU ceiling (1.00V); every OPP volt must stay <= this value */
+#define VGPU_MAX_VOLT		(100000)
+#if SEG_GPU_DVFS_VOLT0 > VGPU_MAX_VOLT
+#error "SEG_GPU_DVFS_VOLT0 exceeds VGPU_MAX_VOLT"
+#endif
 #define VSRAM_GPU_MAX_VOLT	(SEG_GPU_DVFS_VSRAM0)
 #define DELAY_FACTOR		(625)
 #define BUCK_DIFF_MAX		(25000)		/* mV x 100 */

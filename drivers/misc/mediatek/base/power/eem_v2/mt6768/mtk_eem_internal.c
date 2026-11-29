@@ -197,10 +197,10 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 		.ctrl_id	= EEM_CTRL_GPU,
 		.features	= FEA_INIT01 | FEA_INIT02,
 #if ENABLE_LOO_G
-		.max_freq_khz	= 850000,/* MHz */
+		.max_freq_khz	= 1250000,/* MHz */
 		.VMAX		= VMAX_VAL_GL,
 #else
-		.max_freq_khz   = 850000,
+		.max_freq_khz   = 1250000,
 		.VMAX		= VMAX_VAL_GPU,
 #endif
 		.VBOOT		= VBOOT_VAL, /* 10uV */
@@ -302,7 +302,7 @@ struct eem_det eem_detectors[NR_EEM_DET] = {
 #endif
 		.ctrl_id	= EEM_CTRL_GPU_HI,
 		.features	= FEA_INIT02,
-		.max_freq_khz	= 1000000,
+		.max_freq_khz	= 1250000,
 		.VBOOT		= VBOOT_VAL, /* 10uV */
 		.VMAX		= VMAX_VAL_GH,
 		.VMIN		= VMIN_VAL_GH,

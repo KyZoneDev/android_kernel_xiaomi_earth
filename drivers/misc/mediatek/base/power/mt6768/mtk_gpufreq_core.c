@@ -642,15 +642,27 @@ unsigned int mt_gpufreq_update_volt(unsigned int pmic_volt[], unsigned int array
 	gpufreq_pr_debug("@%s: update OPP table to given voltage\n", __func__);
 
 	for (i = 0; i < array_size; i++) {
+		unsigned int target_volt = pmic_volt[i];
+
 		target_idx = mt_gpufreq_get_ori_opp_idx(i);
-		g_opp_table[target_idx].gpufreq_volt = pmic_volt[i];
+		/* Keep overclocked GPU OPPs (> 1GHz) at their safe signoff voltage */
+		if (g_opp_table_default[target_idx].gpufreq_khz > 1000000 &&
+		    target_volt < g_opp_table_default[target_idx].gpufreq_volt)
+			target_volt = g_opp_table_default[target_idx].gpufreq_volt;
+
+		g_opp_table[target_idx].gpufreq_volt = target_volt;
 		g_opp_table[target_idx].gpufreq_vsram =
-		__mt_gpufreq_get_vsram_by_target_volt(pmic_volt[i]);
+		__mt_gpufreq_get_vsram_by_target_volt(target_volt);
 		if (i < array_size - 1) {
 			/* interpolation for opps not for ptpod */
-			int larger = pmic_volt[i];
+			int next_idx = mt_gpufreq_get_ori_opp_idx(i + 1);
+			int larger = target_volt;
 			int smaller = pmic_volt[i + 1];
 			int interpolation;
+
+			if (g_opp_table_default[next_idx].gpufreq_khz > 1000000 &&
+			    smaller < g_opp_table_default[next_idx].gpufreq_volt)
+				smaller = g_opp_table_default[next_idx].gpufreq_volt;
 
 			if (target_idx == 20) {
 				/* After opp 20, 2 opps need intepolation */
@@ -2144,6 +2156,8 @@ static void __mt_gpufreq_calculate_power(unsigned int idx, unsigned int freq,
 	unsigned int p_dynamic = 0;
 	unsigned int ref_freq = 0;
 	unsigned int ref_volt = 0;
+	unsigned int calc_freq = (freq > 1000000) ? 1000000 : freq;
+	unsigned int calc_volt = (volt > 95000) ? 95000 : volt;
 	int p_leakage = 0;
 
 	p_dynamic = GPU_ACT_REF_POWER;
@@ -2151,8 +2165,8 @@ static void __mt_gpufreq_calculate_power(unsigned int idx, unsigned int freq,
 	ref_volt = GPU_ACT_REF_VOLT;
 
 	p_dynamic = p_dynamic *
-			((freq * 100) / ref_freq) *
-			((volt * 100) / ref_volt) * ((volt * 100) / ref_volt) / (100 * 100 * 100);
+			((calc_freq * 100) / ref_freq) *
+			((calc_volt * 100) / ref_volt) * ((calc_volt * 100) / ref_volt) / (100 * 100 * 100);
 
 #ifdef MT_GPUFREQ_STATIC_PWR_READY2USE
 	p_leakage = mt_spower_get_leakage(MTK_SPOWER_GPU, (volt / 100), temp);
