@@ -1037,6 +1037,10 @@ void __init swap_setup(void)
 		page_cluster = 2;
 	else
 		page_cluster = 3;
+
+	/* zram has no seek cost, so swap readahead only adds decompression */
+	if (IS_ENABLED(CONFIG_ZRAM))
+		page_cluster = 0;
 	/*
 	 * Right now other parts of the system means that we
 	 * _really_ don't want to cluster much more

@@ -933,7 +933,12 @@ static int sugov_init(struct cpufreq_policy *policy)
 	}
 
 	tunables->up_rate_limit_us = cpufreq_policy_transition_delay_us(policy);
-	tunables->down_rate_limit_us = cpufreq_policy_transition_delay_us(policy);
+	/*
+	 * Ramp up quickly, but hold the frequency across short idle gaps
+	 * (e.g. between game frames) before scaling down.
+	 */
+	tunables->down_rate_limit_us = max_t(unsigned int,
+		cpufreq_policy_transition_delay_us(policy), 20000);
 
 	policy->governor_data = sg_policy;
 	sg_policy->tunables = tunables;
